@@ -15,6 +15,7 @@ import { CountUp } from '../components/ui/CountUp'
 import { VitalsChart, SERIES } from '../components/vitals/VitalsChart'
 import { AddReadingModal } from '../components/vitals/AddReadingModal'
 import { Sparkline } from '../components/shared/Sparkline'
+import { HeartBadge } from '../components/three/HeartBadge'
 import { cn } from '../lib/cn'
 
 const ICONS: Record<VitalKind, LucideIcon> = { heart: HeartPulse, bp: Activity, sugar: Droplet, weight: Scale, sleep: Moon }
@@ -62,6 +63,7 @@ export function VitalsPage() {
       <PageHeader
         title="Vitals"
         subtitle="Trends from home readings. Shaded bands show typical ranges (illustrative only)."
+        visual={<HeartBadge bpm={latestOf(vitals, 'heart')?.value ?? 72} />}
         actions={
           <Button onClick={() => setAdding(true)} icon={<Plus className="size-4" />}>
             Add reading
@@ -96,9 +98,9 @@ export function VitalsPage() {
                   <Icon className={cn('size-4', active ? 'text-brand-600 dark:text-brand-300' : '')} aria-hidden />
                   {m.label}
                 </span>
-                <span className="mt-2 block text-xl font-extrabold text-slate-900 tabular-nums dark:text-white">
+                <span className="mt-2 block font-display text-3xl leading-none text-slate-900 tabular-nums dark:text-white">
                   {r ? formatReading(r) : '—'}
-                  <span className="ml-1 text-xs font-semibold text-slate-400">{m.unit}</span>
+                  <span className="ml-1 font-sans text-xs font-medium text-slate-400">{m.unit}</span>
                 </span>
                 {r && <span className="mt-1 block text-[11px] text-slate-400">{relativeDay(new Date(r.date))}</span>}
               </motion.button>
@@ -111,7 +113,7 @@ export function VitalsPage() {
       <section className="card mt-4 p-4 sm:p-6" aria-labelledby="chart-title">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h2 id="chart-title" className="text-lg font-bold text-slate-900 dark:text-white">
+            <h2 id="chart-title" className="font-display text-3xl text-slate-900 dark:text-white">
               {meta.label}
             </h2>
             <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -138,16 +140,16 @@ export function VitalsPage() {
             { label: kind === 'bp' ? 'Highest systolic' : 'Highest', value: stats.max, d: meta.decimals },
             { label: 'In range', value: stats.inRange, d: 0, suffix: '%' },
           ].map((s) => (
-            <div key={s.label} className="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-white/[0.03]">
+            <div key={s.label} className="rounded-2xl border border-white/70 bg-white/50 px-4 py-3 dark:border-white/[0.05] dark:bg-white/[0.03]">
               <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">{s.label}</dt>
-              <dd className="mt-0.5 text-lg font-extrabold text-slate-900 tabular-nums dark:text-white">
+              <dd className="mt-1 font-display text-3xl leading-none text-slate-900 tabular-nums dark:text-white">
                 <CountUp value={s.value} decimals={s.d} />
                 {kind === 'bp' && s.value2 !== undefined && (
                   <>
                     /<CountUp value={s.value2} />
                   </>
                 )}
-                <span className="ml-1 text-xs font-semibold text-slate-400">{s.suffix ?? meta.unit}</span>
+                <span className="ml-1 font-sans text-xs font-medium text-slate-400">{s.suffix ?? meta.unit}</span>
               </dd>
             </div>
           ))}
@@ -193,7 +195,7 @@ export function VitalsPage() {
       <div className="mt-6 grid gap-6 lg:grid-cols-5">
         {/* Recent readings (table view) */}
         <section className="card overflow-hidden lg:col-span-3" aria-labelledby="recent-title">
-          <h2 id="recent-title" className="px-6 pt-5 text-base font-bold text-slate-900 dark:text-white">
+          <h2 id="recent-title" className="px-6 pt-5 font-display text-2xl text-slate-900 dark:text-white">
             Recent {meta.label.toLowerCase()} readings
           </h2>
           <div className="overflow-x-auto">
@@ -229,7 +231,7 @@ export function VitalsPage() {
 
         {/* All metrics at a glance */}
         <section className="card p-5 lg:col-span-2" aria-labelledby="glance-title">
-          <h2 id="glance-title" className="text-base font-bold text-slate-900 dark:text-white">
+          <h2 id="glance-title" className="font-display text-2xl text-slate-900 dark:text-white">
             30-day trends
           </h2>
           <ul className="mt-3 divide-y divide-slate-100 dark:divide-white/5">

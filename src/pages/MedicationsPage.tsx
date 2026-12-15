@@ -50,7 +50,7 @@ function AdherenceRing({ value, label }: { value: number; label: string }) {
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
-          <p className="text-3xl font-extrabold text-slate-900 tabular-nums dark:text-white">
+          <p className="font-display text-5xl leading-none text-slate-900 tabular-nums dark:text-white">
             <CountUp value={value} />%
           </p>
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{label}</p>
@@ -149,7 +149,7 @@ export function MedicationsPage() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="card order-2 flex flex-col items-center p-6 lg:order-none" aria-labelledby="adh-title">
-          <h2 id="adh-title" className="self-start text-base font-bold text-slate-900 dark:text-white">
+          <h2 id="adh-title" className="self-start font-display text-2xl text-slate-900 dark:text-white">
             Adherence
           </h2>
           <div className="mt-4">
@@ -211,7 +211,7 @@ export function MedicationsPage() {
                         layout
                         className={cn(
                           'flex items-center gap-3 rounded-2xl p-3 transition-colors',
-                          s === 'taken' ? 'bg-emerald-50/70 dark:bg-emerald-500/[0.07]' : s === 'skipped' ? 'bg-amber-50/70 dark:bg-amber-500/[0.07]' : 'bg-slate-50 dark:bg-white/[0.03]',
+                          s === 'taken' ? 'bg-emerald-50/70 dark:bg-emerald-500/[0.07]' : s === 'skipped' ? 'bg-amber-50/70 dark:bg-amber-500/[0.07]' : 'glass-tint',
                         )}
                       >
                         <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ backgroundColor: `${d.med.color}22`, color: d.med.color }}>
@@ -262,7 +262,7 @@ export function MedicationsPage() {
       </div>
 
       <section className="mt-8" aria-labelledby="list-title">
-        <h2 id="list-title" className="mb-3 text-base font-bold text-slate-900 dark:text-white">
+        <h2 id="list-title" className="mb-3 font-display text-3xl text-slate-900 dark:text-white">
           Your medications
         </h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

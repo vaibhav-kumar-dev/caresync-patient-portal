@@ -10,7 +10,7 @@ export function EmptyState({ title, body, action }: { title: string; body: strin
       className="flex flex-col items-center px-6 py-12 text-center"
     >
       <EmptyArt className="h-28 w-40" />
-      <h3 className="mt-5 text-base font-bold text-slate-900 dark:text-white">{title}</h3>
+      <h3 className="mt-5 font-display text-2xl text-slate-900 dark:text-white">{title}</h3>
       <p className="mt-1.5 max-w-xs text-sm text-slate-500 dark:text-slate-400">{body}</p>
       {action && <div className="mt-5">{action}</div>}
     </motion.div>

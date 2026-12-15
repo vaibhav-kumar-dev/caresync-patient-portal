@@ -9,6 +9,8 @@ import { TopBar } from './components/layout/TopBar'
 import { BottomNav } from './components/layout/BottomNav'
 import { DemoNote } from './components/layout/DemoNote'
 import { Footer } from './components/layout/Footer'
+import { Backdrop } from './components/layout/Backdrop'
+import { useSpotlight } from './lib/spotlight'
 import { ConfirmDialog } from './components/ui/ConfirmDialog'
 import { HomePage } from './pages/HomePage'
 import { BookPage } from './pages/BookPage'
@@ -46,10 +48,12 @@ function Shell() {
   const { resetDemo, unread } = useApp()
   const toast = useToast()
   const [confirmReset, setConfirmReset] = useState(false)
+  useSpotlight()
   const Page = PAGES[route]
 
   return (
-    <div className="flex min-h-dvh">
+    <div className="relative isolate flex min-h-dvh">
+      <Backdrop />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg"
@@ -63,8 +67,8 @@ function Shell() {
       <Sidebar route={route} unread={unread} onReset={() => setConfirmReset(true)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar route={route} theme={theme} onToggleTheme={toggle} onReset={() => setConfirmReset(true)} />
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pt-5 pb-28 outline-none sm:px-6 lg:px-10 lg:pb-10">
-          <DemoNote className="mb-6" />
+        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pt-4 pb-28 outline-none sm:px-6 lg:px-10 lg:pb-10">
+          <DemoNote className="mb-5" />
           <AnimatePresence mode="wait">
             <motion.div
               key={route}

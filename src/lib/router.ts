@@ -4,7 +4,7 @@ export type Route = '/' | '/book' | '/appointments' | '/vitals' | '/medications'
 
 const ROUTES: Route[] = ['/', '/book', '/appointments', '/vitals', '/medications', '/records', '/messages']
 
-function parse(): Route {
+export function currentRoute(): Route {
   const path = window.location.hash.replace(/^#/, '') || '/'
   return (ROUTES as string[]).includes(path) ? (path as Route) : '/'
 }
@@ -14,10 +14,10 @@ export function navigate(route: Route): void {
 }
 
 export function useHashRoute(): Route {
-  const [route, setRoute] = useState<Route>(parse)
+  const [route, setRoute] = useState<Route>(currentRoute)
   useEffect(() => {
     const onHash = () => {
-      setRoute(parse())
+      setRoute(currentRoute())
       window.scrollTo({ top: 0 })
     }
     window.addEventListener('hashchange', onHash)

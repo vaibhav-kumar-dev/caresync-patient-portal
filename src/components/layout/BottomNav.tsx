@@ -32,7 +32,7 @@ export function BottomNav({ route, unread, onReset }: Props) {
         className="focus-ring relative flex flex-1 flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold"
       >
         {isBook ? (
-          <span className="-mt-6 grid size-13 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 text-white shadow-lg shadow-brand-600/30 ring-4 ring-slate-50 transition active:scale-95 dark:ring-ink-950">
+          <span className="-mt-6 grid size-13 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 text-white shadow-lg shadow-brand-600/30 ring-4 ring-[#f4f8fa] transition active:scale-95 dark:ring-ink-950">
             <Icon className="size-6" aria-hidden />
           </span>
         ) : (
@@ -52,7 +52,7 @@ export function BottomNav({ route, unread, onReset }: Props) {
     <>
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/90 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden dark:border-white/5 dark:bg-ink-900/90"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-white/70 bg-white/70 px-2 backdrop-saturate-150 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden dark:border-white/5 dark:bg-ink-900/75"
       >
         <div className="mx-auto flex max-w-md items-end">
           {PRIMARY.slice(0, 2).map((r) => tab(navItem(r)))}

@@ -110,7 +110,7 @@ export function AddReadingModal({ open, initialKind, onClose, onSaved }: Props) 
         <Field id="when" label="Date & time" error={show(errWhen)}>
           <input id="when" type="datetime-local" value={when} max={localInputValue(new Date())} onChange={(e) => setWhen(e.target.value)} className={cn('field', show(errWhen) && 'border-rose-400')} aria-invalid={!!show(errWhen)} aria-describedby="when-msg" />
         </Field>
-        <p className="rounded-2xl bg-slate-50 p-3 text-xs text-slate-500 dark:bg-white/[0.03] dark:text-slate-400">
+        <p className="rounded-2xl glass-tint p-3 text-xs text-slate-500 dark:text-slate-400">
           Typical range shown on charts: {meta.normal[0]}–{meta.normal[1]} {meta.unit}
           {meta.normal2 && ` (diastolic ${meta.normal2[0]}–${meta.normal2[1]})`}. Illustrative only, not medical guidance.
         </p>

@@ -89,7 +89,7 @@ export function MessagesPage() {
         </header>
 
         <div ref={scroller} className="flex-1 space-y-3 overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite">
-          <div className="mx-auto flex max-w-md items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs text-slate-500 dark:bg-white/[0.03] dark:text-slate-400">
+          <div className="mx-auto flex max-w-md items-start gap-2 rounded-2xl glass-tint p-3 text-xs text-slate-500 dark:text-slate-400">
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
             Doctor replies here are pre-written demo text. Do not send real health information; for anything urgent contact your local emergency number.
           </div>

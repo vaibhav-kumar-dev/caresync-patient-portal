@@ -106,7 +106,7 @@ export function BookPage() {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="card mx-auto flex max-w-lg flex-col items-center px-6 py-10 text-center">
         <SuccessBurst />
-        <motion.h1 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        <motion.h1 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-4 font-display text-4xl text-slate-900 dark:text-white">
           You&apos;re all set!
         </motion.h1>
         <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="mt-2 text-sm text-slate-500 dark:text-slate-400">
@@ -153,7 +153,7 @@ export function BookPage() {
             >
               {step === 0 && (
                 <section aria-labelledby="s0">
-                  <h2 id="s0" className="mb-4 text-lg font-bold text-slate-900 dark:text-white">What kind of care do you need?</h2>
+                  <h2 id="s0" className="mb-4 font-display text-3xl text-slate-900 dark:text-white">What kind of care do you need?</h2>
                   <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                     {SPECIALTIES.map((s, i) => {
                       const Icon = SPECIALTY_ICONS[s.id]
@@ -192,7 +192,7 @@ export function BookPage() {
 
               {step === 1 && (
                 <section aria-labelledby="s1">
-                  <h2 id="s1" className="mb-4 text-lg font-bold text-slate-900 dark:text-white">Choose a doctor</h2>
+                  <h2 id="s1" className="mb-4 font-display text-3xl text-slate-900 dark:text-white">Choose a doctor</h2>
                   <div className="grid gap-3 md:grid-cols-2">
                     {doctors.map((d, i) => (
                       <motion.div key={d.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}>
@@ -212,7 +212,7 @@ export function BookPage() {
               {step === 2 && doctor && (
                 <section aria-labelledby="s2" className="grid gap-6 md:grid-cols-[1fr_16rem]">
                   <div>
-                    <h2 id="s2" className="mb-4 text-lg font-bold text-slate-900 dark:text-white">Pick a date</h2>
+                    <h2 id="s2" className="mb-4 font-display text-3xl text-slate-900 dark:text-white">Pick a date</h2>
                     <div className="max-w-md">
                       <Calendar value={draft.day} onChange={(day) => update({ day, time: null }, true)} isAvailable={(d) => isWorkingDay(doctor, d)} />
                     </div>
@@ -224,7 +224,7 @@ export function BookPage() {
               {step === 3 && doctor && draft.day && (
                 <section aria-labelledby="s3" className="grid gap-6 md:grid-cols-[1fr_16rem]">
                   <div>
-                    <h2 id="s3" className="text-lg font-bold text-slate-900 dark:text-white">Pick a time</h2>
+                    <h2 id="s3" className="font-display text-3xl text-slate-900 dark:text-white">Pick a time</h2>
                     <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">{fmt.long(fromDayKey(draft.day))}</p>
                     <TimeSlots taken={taken} value={draft.time} onChange={(time) => update({ time }, true)} />
                   </div>
@@ -234,7 +234,7 @@ export function BookPage() {
 
               {step === 4 && doctor && (
                 <section aria-labelledby="s4" className="max-w-xl">
-                  <h2 id="s4" className="mb-4 text-lg font-bold text-slate-900 dark:text-white">A few details</h2>
+                  <h2 id="s4" className="mb-4 font-display text-3xl text-slate-900 dark:text-white">A few details</h2>
                   <label htmlFor="reason" className="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-200">
                     Reason for visit
                   </label>
@@ -294,7 +294,7 @@ export function BookPage() {
 
               {step === 5 && doctor && draft.day && draft.time && (
                 <section aria-labelledby="s5" className="max-w-xl">
-                  <h2 id="s5" className="mb-4 text-lg font-bold text-slate-900 dark:text-white">Review & confirm</h2>
+                  <h2 id="s5" className="mb-4 font-display text-3xl text-slate-900 dark:text-white">Review & confirm</h2>
                   <div className="rounded-3xl border border-slate-200 p-5 dark:border-white/10">
                     <div className="flex items-center gap-4">
                       <DoctorAvatar doctor={doctor} className="size-14" />
@@ -344,7 +344,7 @@ export function BookPage() {
 
 function Summary({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
   return (
-    <div className="flex gap-3 rounded-2xl bg-slate-50 p-3 dark:bg-white/[0.03]">
+    <div className="flex gap-3 rounded-2xl glass-tint p-3">
       <Icon className="mt-0.5 size-4 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden />
       <div className="min-w-0">
         <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">{label}</dt>
@@ -358,7 +358,7 @@ function DoctorAside({ doctorId }: { doctorId: string }) {
   const d = doctorById(doctorId)
   if (!d) return null
   return (
-    <aside className="hidden h-fit rounded-3xl bg-slate-50 p-4 md:block dark:bg-white/[0.03]">
+    <aside className="hidden h-fit rounded-3xl glass-tint p-4 md:block">
       <DoctorAvatar doctor={d} className="size-14" />
       <p className="mt-3 font-bold text-slate-900 dark:text-white">{d.name}</p>
       <p className="text-sm text-slate-500 dark:text-slate-400">{d.title}</p>

@@ -4,8 +4,8 @@ import { useNow } from '../../lib/useNow'
 function Unit({ value, label }: { value: number; label: string }) {
   const text = String(value).padStart(2, '0')
   return (
-    <div className="flex flex-col items-center rounded-2xl bg-white/15 px-2.5 py-2 backdrop-blur-sm sm:px-3.5">
-      <span className="relative h-7 overflow-hidden text-2xl leading-7 font-extrabold tabular-nums">
+    <div className="flex flex-col items-center rounded-2xl bg-white/10 px-2.5 py-2 ring-1 ring-white/10 backdrop-blur-sm sm:px-3.5">
+      <span className="relative h-8 overflow-hidden font-display text-3xl leading-8 tabular-nums">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={text}

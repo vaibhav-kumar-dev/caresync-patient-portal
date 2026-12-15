@@ -97,7 +97,7 @@ export function AppointmentsPage() {
                     <div className="flex items-center gap-4 sm:w-auto">
                       <div className={`grid w-16 shrink-0 place-items-center rounded-2xl py-2 text-center ${tab === 'upcoming' ? 'bg-brand-50 text-brand-800 dark:bg-brand-500/10 dark:text-brand-200' : 'bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-slate-300'}`}>
                         <span className="text-[11px] font-bold uppercase">{when.toLocaleDateString(undefined, { month: 'short' })}</span>
-                        <span className="text-2xl leading-none font-extrabold">{when.getDate()}</span>
+                        <span className="font-display text-3xl leading-none">{when.getDate()}</span>
                         <span className="text-[11px] font-semibold">{when.toLocaleDateString(undefined, { weekday: 'short' })}</span>
                       </div>
                       <DoctorAvatar doctor={d} className="size-14" />
@@ -144,7 +144,7 @@ export function AppointmentsPage() {
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         <section className="card p-5" aria-labelledby="prep-title">
-          <h2 id="prep-title" className="font-bold text-slate-900 dark:text-white">Before your visit</h2>
+          <h2 id="prep-title" className="font-display text-2xl text-slate-900 dark:text-white">Before your visit</h2>
           <ul className="mt-3 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
             {['Log a few home readings in Vitals', 'Write down questions for your doctor', 'Bring your medication list', 'For video visits, test your camera first'].map((t) => (
               <li key={t} className="flex gap-2.5">
@@ -155,7 +155,7 @@ export function AppointmentsPage() {
           </ul>
         </section>
         <section className="card p-5" aria-labelledby="clinic-title">
-          <h2 id="clinic-title" className="font-bold text-slate-900 dark:text-white">{CLINIC.name}</h2>
+          <h2 id="clinic-title" className="font-display text-2xl text-slate-900 dark:text-white">{CLINIC.name}</h2>
           <p className="mt-1 text-xs text-slate-400">Fictional clinic for this demo</p>
           <dl className="mt-3 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
             <div className="flex gap-2.5">
@@ -241,7 +241,7 @@ function RescheduleModal({ appointment, onClose, onSave }: { appointment: Appoin
             {day ? (
               <TimeSlots taken={taken} value={time} onChange={setTime} />
             ) : (
-              <p className="grid h-full place-items-center rounded-3xl bg-slate-50 p-6 text-center text-sm text-slate-500 dark:bg-white/[0.03] dark:text-slate-400">
+              <p className="grid h-full place-items-center rounded-3xl glass-tint p-6 text-center text-sm text-slate-500 dark:text-slate-400">
                 Pick a new date to see open times.
               </p>
             )}

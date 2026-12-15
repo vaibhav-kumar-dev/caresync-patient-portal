@@ -113,7 +113,7 @@ export function RecordsPage() {
                     animate={{ opacity: 1, y: 0, transition: { delay: Math.min(i, 8) * 0.04 } }}
                     exit={{ opacity: 0, transition: { duration: 0.15 } }}
                   >
-                    <button onClick={() => setOpen(r)} className="focus-ring group flex w-full items-center gap-4 p-4 text-left transition-colors hover:bg-slate-50 sm:px-6 dark:hover:bg-white/[0.03]">
+                    <button onClick={() => setOpen(r)} className="focus-ring group flex w-full items-center gap-4 p-4 text-left transition-colors hover:bg-white/50 sm:px-6 dark:hover:bg-white/[0.03]">
                       <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${meta.tone}`}>
                         <Icon className="size-5" aria-hidden />
                       </span>

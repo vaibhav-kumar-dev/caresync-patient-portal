@@ -68,7 +68,7 @@ export function Modal({ open, onClose, title, description, children, variant = '
       {open && (
         <div className={cn('fixed inset-0 z-[60] flex', right ? 'items-end sm:items-stretch sm:justify-end' : 'items-end justify-center sm:items-center sm:p-6')}>
           <motion.div
-            className="absolute inset-0 bg-slate-900/40 backdrop-blur-[2px] dark:bg-black/60"
+            className="absolute inset-0 bg-ink-950/35 backdrop-blur-sm dark:bg-black/60"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -87,7 +87,7 @@ export function Modal({ open, onClose, title, description, children, variant = '
             exit={right ? { opacity: 0, x: 40 } : { opacity: 0, y: 30, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 380, damping: 34 }}
             className={cn(
-              'relative flex max-h-[92dvh] w-full flex-col bg-white shadow-2xl outline-none dark:bg-ink-900',
+              'relative flex max-h-[92dvh] w-full flex-col border border-white/80 bg-white/90 shadow-2xl backdrop-blur-2xl outline-none dark:border-white/[0.08] dark:bg-ink-900/90',
               right
                 ? 'rounded-t-3xl sm:h-full sm:max-h-none sm:max-w-xl sm:rounded-none sm:rounded-l-3xl'
                 : cn('rounded-t-3xl sm:rounded-3xl', SIZES[size]),
@@ -96,7 +96,7 @@ export function Modal({ open, onClose, title, description, children, variant = '
             <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-slate-200 sm:hidden dark:bg-white/10" aria-hidden />
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 pt-4 pb-4 sm:pt-6 dark:border-white/5">
               <div className="min-w-0">
-                <h2 id={titleId} className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+                <h2 id={titleId} className="font-display text-3xl leading-tight text-slate-900 dark:text-white">
                   {title}
                 </h2>
                 {description && (

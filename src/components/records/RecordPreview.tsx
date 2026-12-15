@@ -25,7 +25,7 @@ export function RecordPreview({ record, onDownload }: { record: HealthRecord; on
         <header className="flex items-start justify-between gap-4 border-b border-dashed border-slate-200 pb-4 dark:border-white/10">
           <div>
             <p className="text-xs font-bold tracking-wider text-brand-700 uppercase dark:text-brand-300">{CLINIC.name}</p>
-            <h3 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">{record.title}</h3>
+            <h3 className="mt-1 font-display text-3xl leading-tight text-slate-900 dark:text-white">{record.title}</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">{CLINIC.address}</p>
           </div>
         </header>
@@ -50,7 +50,7 @@ export function RecordPreview({ record, onDownload }: { record: HealthRecord; on
           </div>
         </dl>
 
-        <p className="rounded-2xl bg-slate-50 p-3 text-sm text-slate-700 dark:bg-white/[0.04] dark:text-slate-200">{record.summary}</p>
+        <p className="rounded-2xl glass-tint p-3 text-sm text-slate-700 dark:text-slate-200">{record.summary}</p>
 
         {record.rows && (
           <div className="mt-4 overflow-x-auto">
